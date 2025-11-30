@@ -1,0 +1,12 @@
+# Database Connection
+DATABASE_URL=
+BETTER_AUTH_URL="http://localhost:3001"
+
+# Resend (Email) Configuration
+RESEND_API_KEY=
+FROM_EMAIL=
+
+# GitHub OAuth
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+
