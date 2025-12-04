@@ -5,12 +5,15 @@ import { insertTodo, getTodosByUserId, getTodoById, updateTodo, deleteTodo } fro
 
 export const todoRoutes = new Elysia({ prefix: '/todos' })
   .use(userMiddleware)
+
+  // Get all todos for the authenticated user
   .get('/', async ({ user }) => {
     return await getTodosByUserId(user.id);
   }, {
-    auth: true,
     detail: { tags: ['Todos'], summary: 'Get all todos' }
   })
+
+  // Get a single todo by ID
   .get('/:id', async ({ params: { id }, user, set }) => {
     const todo = await getTodoById(id, user.id);
     if (!todo) {
@@ -19,17 +22,19 @@ export const todoRoutes = new Elysia({ prefix: '/todos' })
     }
     return todo;
   }, {
-    auth: true,
     params: todoParamSchema,
     detail: { tags: ['Todos'], summary: 'Get todo by ID' }
   })
+
+// Create a new todo
   .post('/', async ({ body, user }) => {
     return await insertTodo({ ...body, userId: user.id });
   }, {
-    auth: true,
     body: createTodoSchema,
     detail: { tags: ['Todos'], summary: 'Create a todo' }
   })
+
+  // Update a todo
   .patch('/:id', async ({ params: { id }, body, user, set }) => {
     const updated = await updateTodo(id, user.id, body);
     if (!updated) {
@@ -38,11 +43,12 @@ export const todoRoutes = new Elysia({ prefix: '/todos' })
     }
     return updated;
   }, {
-    auth: true,
     params: todoParamSchema,
     body: updateTodoSchema,
     detail: { tags: ['Todos'], summary: 'Update a todo' }
   })
+
+  // Delete a todo
   .delete('/:id', async ({ params: { id }, user, set }) => {
     const deleted = await deleteTodo(id, user.id);
     if (!deleted) {
@@ -51,7 +57,6 @@ export const todoRoutes = new Elysia({ prefix: '/todos' })
     }
     return { message: 'Todo deleted successfully', todo: deleted };
   }, {
-    auth: true,
     params: todoParamSchema,
     detail: { tags: ['Todos'], summary: 'Delete a todo' }
   });
